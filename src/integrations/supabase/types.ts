@@ -14,7 +14,105 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      car_scans: {
+        Row: {
+          created_at: string
+          estimated_worth_usd: number | null
+          id: string
+          image_url: string
+          make: string | null
+          model: string | null
+          rarity: string | null
+          rarity_score: number | null
+          raw: Json | null
+          summary: string | null
+          upgrade_recommendations: Json | null
+          user_id: string
+          worth_high_usd: number | null
+          worth_low_usd: number | null
+          year: string | null
+        }
+        Insert: {
+          created_at?: string
+          estimated_worth_usd?: number | null
+          id?: string
+          image_url: string
+          make?: string | null
+          model?: string | null
+          rarity?: string | null
+          rarity_score?: number | null
+          raw?: Json | null
+          summary?: string | null
+          upgrade_recommendations?: Json | null
+          user_id: string
+          worth_high_usd?: number | null
+          worth_low_usd?: number | null
+          year?: string | null
+        }
+        Update: {
+          created_at?: string
+          estimated_worth_usd?: number | null
+          id?: string
+          image_url?: string
+          make?: string | null
+          model?: string | null
+          rarity?: string | null
+          rarity_score?: number | null
+          raw?: Json | null
+          summary?: string | null
+          upgrade_recommendations?: Json | null
+          user_id?: string
+          worth_high_usd?: number | null
+          worth_low_usd?: number | null
+          year?: string | null
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          avatar_url: string | null
+          created_at: string
+          display_name: string | null
+          id: string
+          updated_at: string
+        }
+        Insert: {
+          avatar_url?: string | null
+          created_at?: string
+          display_name?: string | null
+          id: string
+          updated_at?: string
+        }
+        Update: {
+          avatar_url?: string | null
+          created_at?: string
+          display_name?: string | null
+          id?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      user_achievements: {
+        Row: {
+          code: string
+          id: string
+          unlocked_at: string
+          user_id: string
+        }
+        Insert: {
+          code: string
+          id?: string
+          unlocked_at?: string
+          user_id: string
+        }
+        Update: {
+          code?: string
+          id?: string
+          unlocked_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
