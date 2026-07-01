@@ -138,7 +138,8 @@ If the image is not a car, set make="Unknown", model="Not a car", rarity_score=0
     });
 
     if (newlyUnlocked.length) {
-      await supabase
+      const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+      await supabaseAdmin
         .from("user_achievements")
         .insert(newlyUnlocked.map((code) => ({ user_id: userId, code })));
     }
